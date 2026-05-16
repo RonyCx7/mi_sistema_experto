@@ -19,6 +19,22 @@
     const API_DIAGNOSTICAR = `${API_BASE}/api/diagnosticar`;
     const API_REINICIAR = `${API_BASE}/api/reiniciar`;
 
+    // --- DICCIONARIO DE VIDEOS DE ASISTENCIA TÉCNICA POR FALLA ---
+    // Las claves DEBEN coincidir exactamente con el nombre de falla
+    // que retorna el servidor Prolog en el campo "falla" del JSON.
+    const VIDEO_MAP = {
+        'Nido de pacacas (Plaga de insectos)': 'https://www.youtube.com/embed/ntSZFhHRDa4',
+        'Humedad por meterla a la pila':       'https://www.youtube.com/embed/aleEEKO1XJI',
+        'Sobrecalentamiento':                  'https://www.youtube.com/embed/ITL_gV0nT7k',
+        'Virus':                               'https://www.youtube.com/embed/H2hmu0qSVns',
+        'RAM danada':                          'https://www.youtube.com/embed/rFFj4FPsJ-g',
+        'Disco lleno':                         'https://www.youtube.com/embed/QjzAA-vRCp0',
+        'Problemas de Internet':               'https://www.youtube.com/embed/jSLhGFdWbfI',
+        'Fuente de poder danada':              'https://www.youtube.com/embed/GzBUzLetzJA',
+        'Falla de Tarjeta Madre':              'https://www.youtube.com/embed/ZmJ1-RkwObc',
+        'Falla de Disco Duro':                 'https://www.youtube.com/embed/4Vkpmv0lUeo'
+    };
+
     // --- ESTADO DE LA SESIÓN ---
     const state = {
         respuestas: {},       // { "sintoma_atom": "si" | "no" }
@@ -31,16 +47,20 @@
 
     // --- REFERENCIAS AL DOM ---
     const dom = {
-        messages: document.getElementById('chat-messages'),
-        input: document.getElementById('chat-input'),
-        btnSend: document.getElementById('btn-send'),
-        btnSi: document.getElementById('btn-si'),
-        btnNo: document.getElementById('btn-no'),
-        actionBtns: document.getElementById('action-buttons'),
-        btnNewDiag: document.getElementById('btn-new-diagnosis'),
-        btnDebug: document.getElementById('btn-debug-toggle'),
-        debugBar: document.getElementById('debug-bar'),
-        debugInfo: document.getElementById('debug-info')
+        messages:         document.getElementById('chat-messages'),
+        input:            document.getElementById('chat-input'),
+        btnSend:          document.getElementById('btn-send'),
+        btnSi:            document.getElementById('btn-si'),
+        btnNo:            document.getElementById('btn-no'),
+        actionBtns:       document.getElementById('action-buttons'),
+        btnNewDiag:       document.getElementById('btn-new-diagnosis'),
+        btnDebug:         document.getElementById('btn-debug-toggle'),
+        debugBar:         document.getElementById('debug-bar'),
+        debugInfo:        document.getElementById('debug-info'),
+        // --- Video de asistencia técnica ---
+        supportVideo:     document.getElementById('support-video'),
+        videoPlaceholder: document.getElementById('video-placeholder'),
+        supportSubtitle:  document.getElementById('support-subtitle')
     };
 
     // =====================================================================
@@ -230,6 +250,9 @@
                 setInputEnabled(false);
                 showActionButtons(false);
                 updateDebugBar();
+
+                // Cargar video de asistencia técnica según la falla diagnosticada
+                cargarVideoAsistencia(data.falla);
             }
 
         } catch (error) {
@@ -286,6 +309,42 @@
     }
 
     // =====================================================================
+    // VIDEO DE ASISTENCIA TÉCNICA DINÁMICO
+    // =====================================================================
+    // Busca la falla en el diccionario VIDEO_MAP y actualiza el iframe
+    // del panel lateral con una transición suave. Si la falla no tiene
+    // video asociado, el placeholder permanece visible.
+
+    function cargarVideoAsistencia(nombreFalla) {
+        const url = VIDEO_MAP[nombreFalla];
+
+        if (url) {
+            // Actualizar src del iframe y hacerlo visible
+            dom.supportVideo.src = url;
+            dom.supportVideo.classList.add('visible');
+            dom.videoPlaceholder.classList.add('hidden');
+
+            // Actualizar el subtítulo del panel con el nombre de la falla
+            if (dom.supportSubtitle) {
+                dom.supportSubtitle.textContent = nombreFalla;
+            }
+        }
+        // Si no hay URL para esta falla, el placeholder permanece activo
+    }
+
+    function limpiarVideoAsistencia() {
+        // Ocultar iframe y detener reproducción
+        dom.supportVideo.classList.remove('visible');
+        dom.supportVideo.src = '';
+        dom.videoPlaceholder.classList.remove('hidden');
+
+        // Restaurar subtítulo por defecto
+        if (dom.supportSubtitle) {
+            dom.supportSubtitle.textContent = 'Mantenimiento Preventivo';
+        }
+    }
+
+    // =====================================================================
     // REINICIO DE DIAGNÓSTICO
     // =====================================================================
 
@@ -301,6 +360,9 @@
         dom.messages.innerHTML = '';
         showActionButtons(false);
         dom.input.value = '';
+
+        // Limpiar video de asistencia técnica
+        limpiarVideoAsistencia();
 
         // Notificar al backend
         try {
