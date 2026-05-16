@@ -54,19 +54,19 @@
 % Validación: si, si, si, si, si a [ruidos_rascado, bichos_case, olor_guardado, telaranas, traba_calor]
 falla('Nido de pacacas (Plaga de insectos)', 'Alta',
     [ruidos_rascado, bichos_case, olor_guardado, telaranas, traba_calor],
-    'Su computadora tiene pacacas adentro, estimado. Por favor desconéctela, llévela al patio para sopletearla y échele un su poquito de insecticida con cuidado o póngale un sompopito a cuidar.').
+    'Su computadora tiene pacacas adentro, estimado. Por favor desconectela, llevela al patio para sopletearla y echele un su poquito de insecticida con cuidado o pongale un sompopito a cuidar.').
 
 % --- FALLA 2: Humedad por meterla a la pila ---
 % Validación: si, si, si, si, si a [manchas_agua, letras_locas, uso_lavadero, tiro_humo, chasis_humedo]
 falla('Humedad por meterla a la pila', 'Critica',
     [manchas_agua, letras_locas, uso_lavadero, tiro_humo, chasis_humedo],
-    '¡Por el amor de Dios, por favor no meta la computadora a la pila ni la limpie con el trapo de la cocina chorreando agua! Métala en un costal de arroz por tres días a ver si Dios hace el milagro.').
+    '¡Por el amor de Dios, por favor no meta la computadora a la pila ni la limpie con el trapo de la cocina chorreando agua! Metala en un costal de arroz por tres dias a ver si Dios hace el milagro.').
 
 % --- FALLA 3: Sobrecalentamiento ---
 % Validación: si, si, si, si, si a [ventilador_ruidoso, apago_repentino, calor_excesivo, lentitud_extrema, pantallazo_azul]
 falla('Sobrecalentamiento', 'Media',
     [ventilador_ruidoso, apago_repentino, calor_excesivo, lentitud_extrema, pantallazo_azul],
-    'Limpie los ventiladores y cambie la pasta térmica del procesador inmediatamente.').
+    'Limpie los ventiladores y cambie la pasta termica del procesador inmediatamente.').
 
 % --- FALLA 4: Virus ---
 % Validación: si, si, si, si, si a [archivos_desaparecidos, publicidad_emergente, carpetas_ocultas, consumo_cpu_alto, cambio_idioma]
@@ -76,39 +76,39 @@ falla('Virus', 'Media',
 
 % --- FALLA 5: RAM dañada ---
 % Validación: si, si, si, si, si a [pitidos_cortos, no_arranca, reinicio_infinito, errores_memoria, pantalla_congelada]
-falla('RAM dañada', 'Alta',
+falla('RAM danada', 'Alta',
     [pitidos_cortos, no_arranca, reinicio_infinito, errores_memoria, pantalla_congelada],
-    'Limpie los contactos de los módulos RAM con un borrador de nata o reemplace el módulo defectuoso.').
+    'Limpie los contactos de los modulos RAM con un borrador de nata o reemplace el modulo defectuoso.').
 
 % --- FALLA 6: Disco lleno ---
 % Validación: si, si, si, si, si a [poco_espacio, no_guarda, descarga_fallida, inicio_lento, sistema_pesado]
 falla('Disco lleno', 'Baja',
     [poco_espacio, no_guarda, descarga_fallida, inicio_lento, sistema_pesado],
-    'Elimine archivos innecesarios, vacíe la papelera y desinstale programas que no utilice.').
+    'Elimine archivos innecesarios, vacie la papelera y desinstale programas que no utilice.').
 
 % --- FALLA 7: Problemas de Internet ---
 % Validación: si, si, si, si, si a [no_navega, wifi_desconectado, ping_alto, cable_suelto, dns_error]
 falla('Problemas de Internet', 'Baja',
     [no_navega, wifi_desconectado, ping_alto, cable_suelto, dns_error],
-    'Reinicie el router, verifique el cable Ethernet y limpie la configuración de DNS del sistema.').
+    'Reinicie el router, verifique el cable Ethernet y limpie la configuracion de DNS del sistema.').
 
 % --- FALLA 8: Fuente de poder dañada ---
 % Validación: si, si, si, si, si a [olor_quemado, no_enciende, humo_negro, chispas_internas, cable_derretido]
-falla('Fuente de poder dañada', 'Critica',
+falla('Fuente de poder danada', 'Critica',
     [olor_quemado, no_enciende, humo_negro, chispas_internas, cable_derretido],
-    'Sustituya la fuente de poder inmediatamente para evitar daños mayores a otros componentes.').
+    'Sustituya la fuente de poder inmediatamente para evitar danos mayores a otros componentes.').
 
 % --- FALLA 9: Falla de Tarjeta Madre ---
 % Validación: si, si, si, si, si a [capacitores_inflados, usb_no_funciona, fecha_desconfigurada, bios_no_carga, puerto_quemado]
 falla('Falla de Tarjeta Madre', 'Critica',
     [capacitores_inflados, usb_no_funciona, fecha_desconfigurada, bios_no_carga, puerto_quemado],
-    'Falla de hardware mayor. Se requiere revisión técnica electrónica o cambio de placa base.').
+    'Falla de hardware mayor. Se requiere revision tecnica electronica o cambio de placa base.').
 
 % --- FALLA 10: Falla de Disco Duro ---
 % Validación: si, si, si, si, si a [ruidos_clic, sectores_dañados, boot_error, archivos_corruptos, demora_lectura]
 falla('Falla de Disco Duro', 'Alta',
-    [ruidos_clic, sectores_dañados, boot_error, archivos_corruptos, demora_lectura],
-    'Respalde su información de inmediato y reemplace el disco duro por una unidad de estado sólido (SSD).').
+    [ruidos_clic, sectores_danados, boot_error, archivos_corruptos, demora_lectura],
+    'Respalde su informacion de inmediato y reemplace el disco duro por una unidad de estado solido (SSD).').
 
 % =====================================================================
 % MAPEO DE SÍNTOMAS → TEXTO LEGIBLE (para preguntas al usuario)
@@ -120,20 +120,20 @@ falla('Falla de Disco Duro', 'Alta',
 texto_sintoma(ruidos_rascado,  '¿Escucha ruidos de rascado o crujidos dentro del case?').
 texto_sintoma(bichos_case,     '¿Ha visto insectos o bichos saliendo del case?').
 texto_sintoma(olor_guardado,   '¿La computadora tiene un olor a guardado o humedad?').
-texto_sintoma(telaranas,       '¿Hay telarañas visibles dentro del equipo?').
+texto_sintoma(telaranas,       '¿Hay telaranas visibles dentro del equipo?').
 texto_sintoma(traba_calor,     '¿El equipo se traba frecuentemente y genera calor inusual?').
 
 % Falla 2: Humedad por meterla a la pila
 texto_sintoma(manchas_agua,    '¿Hay manchas de agua o marcas de humedad en el equipo?').
 texto_sintoma(letras_locas,    '¿El teclado escribe letras al azar o caracteres incorrectos?').
 texto_sintoma(uso_lavadero,    '¿El equipo estuvo cerca de la pila, lavadero o zona de agua?').
-texto_sintoma(tiro_humo,       '¿El equipo tiró humo o vapor al encenderlo?').
-texto_sintoma(chasis_humedo,   '¿El chasis o carcasa se siente húmedo al tacto?').
+texto_sintoma(tiro_humo,       '¿El equipo tiro humo o vapor al encenderlo?').
+texto_sintoma(chasis_humedo,   '¿El chasis o carcasa se siente humedo al tacto?').
 
 % Falla 3: Sobrecalentamiento
-texto_sintoma(ventilador_ruidoso, '¿El ventilador hace ruido excesivo o gira a máxima velocidad?').
+texto_sintoma(ventilador_ruidoso, '¿El ventilador hace ruido excesivo o gira a maxima velocidad?').
 texto_sintoma(apago_repentino,    '¿La computadora se apaga sola sin previo aviso?').
-texto_sintoma(calor_excesivo,     '¿La base o zona del procesador está extremadamente caliente?').
+texto_sintoma(calor_excesivo,     '¿La base o zona del procesador esta extremadamente caliente?').
 texto_sintoma(lentitud_extrema,   '¿La computadora se pone extremadamente lenta durante el uso?').
 texto_sintoma(pantallazo_azul,    '¿Aparece la pantalla azul de la muerte (BSOD)?').
 
@@ -141,8 +141,8 @@ texto_sintoma(pantallazo_azul,    '¿Aparece la pantalla azul de la muerte (BSOD
 texto_sintoma(archivos_desaparecidos, '¿Han desaparecido archivos o carpetas del equipo?').
 texto_sintoma(publicidad_emergente,   '¿Aparecen ventanas de publicidad o pop-ups sin control?').
 texto_sintoma(carpetas_ocultas,       '¿Las carpetas del USB o disco aparecen como ocultas?').
-texto_sintoma(consumo_cpu_alto,       '¿El uso de CPU está alto sin tener programas abiertos?').
-texto_sintoma(cambio_idioma,          '¿El idioma del sistema o navegador cambió solo?').
+texto_sintoma(consumo_cpu_alto,       '¿El uso de CPU esta alto sin tener programas abiertos?').
+texto_sintoma(cambio_idioma,          '¿El idioma del sistema o navegador cambio solo?').
 
 % Falla 5: RAM dañada
 texto_sintoma(pitidos_cortos,      '¿El equipo emite pitidos cortos al encender?').
@@ -159,31 +159,31 @@ texto_sintoma(inicio_lento,     '¿El sistema tarda mucho en arrancar?').
 texto_sintoma(sistema_pesado,   '¿El sistema se siente pesado al abrir programas?').
 
 % Falla 7: Problemas de Internet
-texto_sintoma(no_navega,          '¿No puede abrir páginas web en el navegador?').
+texto_sintoma(no_navega,          '¿No puede abrir paginas web en el navegador?').
 texto_sintoma(wifi_desconectado,  '¿El WiFi se desconecta frecuentemente?').
-texto_sintoma(ping_alto,          '¿La conexión tiene latencia alta o ping elevado?').
-texto_sintoma(cable_suelto,       '¿El cable de red está suelto o en mal estado?').
+texto_sintoma(ping_alto,          '¿La conexion tiene latencia alta o ping elevado?').
+texto_sintoma(cable_suelto,       '¿El cable de red esta suelto o en mal estado?').
 texto_sintoma(dns_error,          '¿Aparecen errores de DNS o "servidor no encontrado"?').
 
 % Falla 8: Fuente de poder dañada
 texto_sintoma(olor_quemado,      '¿Hay olor a quemado proveniente del equipo?').
 texto_sintoma(no_enciende,       '¿El equipo no enciende en absoluto?').
-texto_sintoma(humo_negro,        '¿Salió humo negro o gris de la fuente de poder?').
-texto_sintoma(chispas_internas,  '¿Observó chispas dentro del equipo al conectarlo?').
-texto_sintoma(cable_derretido,   '¿Algún cable de alimentación está derretido o dañado?').
+texto_sintoma(humo_negro,        '¿Salio humo negro o gris de la fuente de poder?').
+texto_sintoma(chispas_internas,  '¿Observo chispas dentro del equipo al conectarlo?').
+texto_sintoma(cable_derretido,   '¿Algun cable de alimentacion esta derretido o danado?').
 
 % Falla 9: Falla de Tarjeta Madre
-texto_sintoma(capacitores_inflados, '¿Los capacitores de la placa madre están inflados o reventados?').
+texto_sintoma(capacitores_inflados, '¿Los capacitores de la placa madre estan inflados o reventados?').
 texto_sintoma(usb_no_funciona,      '¿Los puertos USB dejaron de funcionar?').
 texto_sintoma(fecha_desconfigurada, '¿La fecha y hora del sistema se desconfigura al reiniciar?').
 texto_sintoma(bios_no_carga,        '¿La BIOS no carga o no muestra la pantalla de arranque?').
-texto_sintoma(puerto_quemado,       '¿Algún puerto de la placa madre tiene marcas de quemadura?').
+texto_sintoma(puerto_quemado,       '¿Algun puerto de la placa madre tiene marcas de quemadura?').
 
 % Falla 10: Falla de Disco Duro
 texto_sintoma(ruidos_clic,         '¿El disco duro hace ruidos de clic repetitivos?').
-texto_sintoma(sectores_dañados,    '¿El sistema reporta sectores dañados o errores de disco?').
+texto_sintoma(sectores_dañados,    '¿El sistema reporta sectores danados o errores de disco?').
 texto_sintoma(boot_error,          '¿Aparece un error de arranque como "Boot Device Not Found"?').
-texto_sintoma(archivos_corruptos,  '¿Hay archivos que no se pueden abrir o están corruptos?').
+texto_sintoma(archivos_corruptos,  '¿Hay archivos que no se pueden abrir o estan corruptos?').
 texto_sintoma(demora_lectura,      '¿El disco tarda mucho en leer o copiar archivos?').
 
 % =====================================================================
@@ -259,7 +259,7 @@ procesar_diagnostico(Respuestas, Resultado) :-
     ;   Resultado = json{tipo: "final",
                          falla: "No determinada",
                          gravedad: "N/A",
-                         solucion: "No se pudo determinar la falla con los síntomas proporcionados. Consulte a un técnico especializado."}
+                         solucion: "No se pudo determinar la falla con los sintomas proporcionados. Consulte a un tecnico especializado."}
     ).
 
 % =====================================================================
@@ -312,7 +312,7 @@ handle_reiniciar(Request) :-
     cors_enable(Request, [methods([post])]),
     borrar_respuestas,
     reply_json_dict(json{status: "ok",
-                         mensaje: "Memoria limpiada. Listo para nuevo diagnóstico."}).
+                         mensaje: "Memoria limpiada. Listo para nuevo diagnostico."}).
 
 % --- GET /api/fallas ---
 % Retorna la lista completa de fallas como referencia.

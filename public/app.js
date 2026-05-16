@@ -17,7 +17,7 @@
     // --- CONFIGURACIÓN ---
     const API_BASE = window.location.origin;
     const API_DIAGNOSTICAR = `${API_BASE}/api/diagnosticar`;
-    const API_REINICIAR    = `${API_BASE}/api/reiniciar`;
+    const API_REINICIAR = `${API_BASE}/api/reiniciar`;
 
     // --- ESTADO DE LA SESIÓN ---
     const state = {
@@ -31,16 +31,16 @@
 
     // --- REFERENCIAS AL DOM ---
     const dom = {
-        messages:     document.getElementById('chat-messages'),
-        input:        document.getElementById('chat-input'),
-        btnSend:      document.getElementById('btn-send'),
-        btnSi:        document.getElementById('btn-si'),
-        btnNo:        document.getElementById('btn-no'),
-        actionBtns:   document.getElementById('action-buttons'),
-        btnNewDiag:   document.getElementById('btn-new-diagnosis'),
-        btnDebug:     document.getElementById('btn-debug-toggle'),
-        debugBar:     document.getElementById('debug-bar'),
-        debugInfo:    document.getElementById('debug-info')
+        messages: document.getElementById('chat-messages'),
+        input: document.getElementById('chat-input'),
+        btnSend: document.getElementById('btn-send'),
+        btnSi: document.getElementById('btn-si'),
+        btnNo: document.getElementById('btn-no'),
+        actionBtns: document.getElementById('action-buttons'),
+        btnNewDiag: document.getElementById('btn-new-diagnosis'),
+        btnDebug: document.getElementById('btn-debug-toggle'),
+        debugBar: document.getElementById('debug-bar'),
+        debugInfo: document.getElementById('debug-info')
     };
 
     // =====================================================================
@@ -122,10 +122,10 @@
         // Icono según gravedad
         const iconMap = {
             'Critica': '🔴',
-            'Alta':    '🟠',
-            'Media':   '🟡',
-            'Baja':    '🔵',
-            'N/A':     '⚪'
+            'Alta': '🟠',
+            'Media': '🟡',
+            'Baja': '🔵',
+            'N/A': '⚪'
         };
 
         card.innerHTML = `
@@ -162,10 +162,10 @@
     function getSeverityBg(gravedad) {
         const map = {
             'Critica': 'rgba(220, 38, 38, 0.12)',
-            'Alta':    'rgba(249, 115, 22, 0.12)',
-            'Media':   'rgba(234, 179, 8, 0.12)',
-            'Baja':    'rgba(59, 130, 246, 0.12)',
-            'N/A':     'rgba(100, 116, 139, 0.12)'
+            'Alta': 'rgba(249, 115, 22, 0.12)',
+            'Media': 'rgba(234, 179, 8, 0.12)',
+            'Baja': 'rgba(59, 130, 246, 0.12)',
+            'N/A': 'rgba(100, 116, 139, 0.12)'
         };
         return map[gravedad] || map['N/A'];
     }
