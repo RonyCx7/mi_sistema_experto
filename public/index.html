@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema Experto de Diagnóstico de PC — Motor de inferencia por descarte implementado en SWI-Prolog con interfaz estilo Copilot.">
+    <title>Sistema Experto — Diagnóstico de PC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== LAYOUT PRINCIPAL ========== -->
+    <div id="app-container">
+
+        <!-- ===== PANEL IZQUIERDO: CHAT ===== -->
+        <main id="chat-panel">
+
+            <!-- Header del chat -->
+            <header id="chat-header">
+                <div id="header-logo">
+                    <div id="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <div id="header-text">
+                        <h1>Diagnóstico de PC</h1>
+                        <span id="header-subtitle">Sistema Experto · Motor de Inferencia Prolog</span>
+                    </div>
+                </div>
+                <div id="header-actions">
+                    <button id="btn-debug-toggle" title="Modo depuración">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </button>
+                    <button id="btn-new-diagnosis" title="Nuevo diagnóstico">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Área de mensajes del chat -->
+            <div id="chat-messages">
+                <!-- Los mensajes se inyectan dinámicamente aquí -->
+            </div>
+
+            <!-- Barra de depuración (oculta por defecto) -->
+            <div id="debug-bar" class="hidden">
+                <span id="debug-label">🔍 MODO DEPURACIÓN</span>
+                <span id="debug-info">Respuestas: 0 | Fallas descartadas: —</span>
+            </div>
+
+            <!-- Input del usuario -->
+            <div id="chat-input-area">
+                <div id="action-buttons" class="hidden">
+                    <button id="btn-si" class="action-btn action-btn-si">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Sí
+                    </button>
+                    <button id="btn-no" class="action-btn action-btn-no">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        No
+                    </button>
+                </div>
+                <div id="input-row">
+                    <input type="text" id="chat-input" placeholder="Por favor, escribe tu respuesta en minúsculas (si / no)" autocomplete="off" spellcheck="false">
+                    <button id="btn-send" title="Enviar respuesta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ===== PANEL DERECHO: SOPORTE ===== -->
+        <aside id="support-panel">
+            <div id="support-header">
+                <div id="support-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Guía de Apoyo Técnico</h2>
+                    <p>Mantenimiento Preventivo</p>
+                </div>
+            </div>
+            <div id="video-container">
+                <iframe
+                    id="support-video"
+                    src="https://www.youtube.com/embed/vmb-VkW5mg4"
+                    title="Guía de Apoyo Técnico y Mantenimiento Preventivo"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Info del sistema -->
+            <div id="system-info">
+                <h3>Acerca del Sistema</h3>
+                <ul>
+                    <li><strong>Motor:</strong> SWI-Prolog (HTTP/JSON)</li>
+                    <li><strong>Fallas registradas:</strong> 10</li>
+                    <li><strong>Síntomas por falla:</strong> 5</li>
+                    <li><strong>Método:</strong> Descarte hacia atrás</li>
+                </ul>
+            </div>
+
+            <!-- Leyenda de gravedad -->
+            <div id="severity-legend">
+                <h3>Niveles de Gravedad</h3>
+                <div class="legend-items">
+                    <span class="legend-chip legend-critica">Crítica</span>
+                    <span class="legend-chip legend-alta">Alta</span>
+                    <span class="legend-chip legend-media">Media</span>
+                    <span class="legend-chip legend-baja">Baja</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

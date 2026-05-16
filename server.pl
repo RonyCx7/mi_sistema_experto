@@ -18,6 +18,7 @@
 :- use_module(library(http/http_dispatch)).
 :- use_module(library(http/http_json)).
 :- use_module(library(http/http_cors)).
+:- use_module(library(http/http_files)).
 
 % --- CONFIGURACIÓN CORS (permite peticiones desde cualquier origen) ---
 :- set_setting(http:cors, [*]).
@@ -53,13 +54,13 @@
 % Validación: si, si, si, si, si a [ruidos_rascado, bichos_case, olor_guardado, telaranas, traba_calor]
 falla('Nido de pacacas (Plaga de insectos)', 'Alta',
     [ruidos_rascado, bichos_case, olor_guardado, telaranas, traba_calor],
-    'La computadora tiene pacacas adentro, hermano. Desconéctela, llévela al patio, sóplela más seguido y échele un su poquito de insecticida con cuidado o póngale un sompopito a cuidar.').
+    'Su computadora tiene pacacas adentro, estimado. Por favor desconéctela, llévela al patio para sopletearla y échele un su poquito de insecticida con cuidado o póngale un sompopito a cuidar.').
 
 % --- FALLA 2: Humedad por meterla a la pila ---
 % Validación: si, si, si, si, si a [manchas_agua, letras_locas, uso_lavadero, tiro_humo, chasis_humedo]
 falla('Humedad por meterla a la pila', 'Critica',
     [manchas_agua, letras_locas, uso_lavadero, tiro_humo, chasis_humedo],
-    '¡Por el amor de Dios, no meta la compu a la pila ni la limpie con el trapo de la cocina chorreando agua! Métala en un costal de arroz por tres días a ver si Dios hace el milagro.').
+    '¡Por el amor de Dios, por favor no meta la computadora a la pila ni la limpie con el trapo de la cocina chorreando agua! Métala en un costal de arroz por tres días a ver si Dios hace el milagro.').
 
 % --- FALLA 3: Sobrecalentamiento ---
 % Validación: si, si, si, si, si a [ventilador_ruidoso, apago_repentino, calor_excesivo, lentitud_extrema, pantallazo_azul]
@@ -265,6 +266,12 @@ procesar_diagnostico(Respuestas, Resultado) :-
 % RUTAS HTTP (ENDPOINTS)
 % =====================================================================
 
+% --- Archivos estáticos (public/) ---
+:- http_handler(root(.),
+                http_reply_from_files('public', []),
+                [prefix]).
+
+% --- API endpoints ---
 :- http_handler(root(api/diagnosticar), handle_diagnosticar,
                 [methods([post, options])]).
 :- http_handler(root(api/reiniciar),    handle_reiniciar,
